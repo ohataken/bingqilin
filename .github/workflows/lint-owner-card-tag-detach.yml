@@ -1,0 +1,25 @@
+name: Lint bingqilin_owner_card_tag_detach
+
+on:
+  pull_request:
+    paths:
+      - 'bingqilin_owner_card_tag_detach/**'
+      - '.github/workflows/lint-owner-card-tag-detach.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bingqilin_owner_card_tag_detach
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
+          bundler-cache: true
+          working-directory: bingqilin_owner_card_tag_detach
+      - run: bundle exec rake rubocop
