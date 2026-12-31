@@ -1,0 +1,25 @@
+name: Lint bingqilin_owner_tag_cards_list
+
+on:
+  pull_request:
+    paths:
+      - 'bingqilin_owner_tag_cards_list/**'
+      - '.github/workflows/lint-owner-tag-cards-list.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bingqilin_owner_tag_cards_list
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
+          bundler-cache: true
+          working-directory: bingqilin_owner_tag_cards_list
+      - run: bundle exec rake rubocop
