@@ -1,0 +1,25 @@
+name: Lint bingqilin_card_get
+
+on:
+  pull_request:
+    paths:
+      - 'bingqilin_card_get/**'
+      - '.github/workflows/lint-card-get.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bingqilin_card_get
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
+          bundler-cache: true
+          working-directory: bingqilin_card_get
+      - run: bundle exec rake rubocop
