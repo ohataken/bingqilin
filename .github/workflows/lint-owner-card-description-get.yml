@@ -1,0 +1,25 @@
+name: Lint bingqilin_owner_card_description_get
+
+on:
+  pull_request:
+    paths:
+      - 'bingqilin_owner_card_description_get/**'
+      - '.github/workflows/lint-owner-card-description-get.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bingqilin_owner_card_description_get
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
+          bundler-cache: true
+          working-directory: bingqilin_owner_card_description_get
+      - run: bundle exec rake rubocop
