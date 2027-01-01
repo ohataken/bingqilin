@@ -5,9 +5,10 @@ source "https://rubygems.org"
 # Specify your gem's dependencies in bingqilin_tags_list.gemspec
 gemspec
 
-gem "irb"
 gem "rake", ">= 13.0"
 
-gem "rspec"
-
-gem "rubocop"
+group :development do
+  gem "irb"
+  gem "rspec"
+  gem "rubocop"
+end
